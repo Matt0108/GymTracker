@@ -1,0 +1,29 @@
+{
+  "name": "gymtracker",
+  "version": "1.0.0",
+  "description": "Gym Tracker is an application that allows users to keep track of their gym workouts and exercises. Users will eventually be able to create an account, log in, and record information about the exercises they perform.",
+  "homepage": "https://github.com/Matt0108/GymTracker#readme",
+  "bugs": {
+    "url": "https://github.com/Matt0108/GymTracker/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Matt0108/GymTracker.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+"scripts": {
+    "dev": "nodemon index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+},
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mysql2": "^3.26.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

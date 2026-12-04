@@ -53,13 +53,13 @@ The two main entities in the application are:
 1. A USER may record zero, one, or many EXERCISE ENTRIES.
 2. Each EXERCISE ENTRY must be recorded by exactly one USER.
 
-![Gym Tracker Business Rules](images/gymtracker-business-rules.png)
+![Gym Tracker Business Rules](public/images/gymtracker-business-rules.png)
 
 ## Entity Relationship Diagram
 
 The ERD shows the entities in the Gym Tracker database, their attributes, and how they are related.
 
-![Gym Tracker ERD](images/gymtracker-erd.png)
+![Gym Tracker ERD](public/images/gymtracker-erd.png)
 
 ## Relations
 
@@ -73,7 +73,7 @@ The relations diagram shows how the entities from the ERD will be represented as
 - `ExerciseEntryID` is the primary key of EXERCISE_ENTRY.
 - `UserID` in EXERCISE_ENTRY is a foreign key that references USER.
 
-![Gym Tracker Relations](images/gymtracker-relations.png)
+![Gym Tracker Relations](public/images/gymtracker-relations.png)
 
 ## Normalization
 
