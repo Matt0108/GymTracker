@@ -2,7 +2,7 @@
 
 ## Project Description
 
-Gym Tracker is an application that allows users to keep track of their gym workouts and exercises. Users will eventually be able to create an account, log in, and record information about the exercises they perform.
+Gym Tracker is an application that allows users to keep track of their gym workouts and exercises. Users can create an account, log in, and record information about the exercises they perform.
 
 ## Purpose
 
@@ -14,13 +14,10 @@ The intended users are people who go to the gym and want a simple way to keep tr
 
 ## Main Features
 
-- User registration
-- User login
-- Add exercise entries
-- Record exercise information such as exercise name, weight, sets, and repetitions
-- View exercise entries
-- Edit exercise entries
-- Delete exercise entries
+- User registration and login
+- Add exercise entries with exercise name, weight, sets, and repetitions
+- Update and delete users through the backend
+- Read, update, and delete exercise entries through the backend
 
 ## Main Entities
 
@@ -99,3 +96,51 @@ The `exercise_entries` table is related to the `users` table through `user_id`. 
 ### Created Tables
 
 ![Created Tables](database/screenshots/createdtables.png)
+
+## Project Setup and Execution
+
+1. Install Node.js, Git, and MySQL Server.
+
+2. Clone the repository:
+   ```bash
+   git clone https://github.com/Matt0108/GymTracker.git
+   cd GymTracker
+   ```
+
+3. Install the dependencies:
+   ```bash
+   npm install
+   ```
+
+4. Start MySQL and create the database:
+   ```sql
+   CREATE DATABASE IF NOT EXISTS gymtracker_db;
+   ```
+
+5. Create a .env file in the project folder:
+   ```env
+   MYSQL_HOST=127.0.0.1
+   MYSQL_USERNAME=root
+   MYSQL_PSWD=your_mysql_password
+   MYSQL_DB=gymtracker_db
+   PORT=3001
+   SESSION_SECRET=your_random_secret
+   ```
+
+   Enter your MySQL password and choose a long, random session
+   secret. The database tables are created automatically when
+   the server starts.
+
+6. Start the server:
+   ```bash
+   npm run dev
+   ```
+
+7. Open http://127.0.0.1:3001/register.html in your browser.
+   Register or log in to start adding exercises.
+   
+   Stop the server with Ctrl+C.
+
+## Future Work and Enhancements
+
+I would like to in the future have a profile page where users can update or delete their accounts, and have an efficient way to see workout progress over a longer period of time. If I deployed this app for real, I would use a persistent session store, HTTPS, and a separate MySQL account for the application.

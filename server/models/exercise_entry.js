@@ -14,35 +14,32 @@ async function createTable() {
                 REFERENCES users(user_id)
         );
     `
-
     await con.query(sql)
 }
 
 async function createExercise(exercise) {
-    let sql = `
-        INSERT INTO exercise_entries
-        (user_id, exercise_name, weight, sets, repetitions)
-        VALUES (?, ?, ?, ?, ?);
-    `
-
-    return await con.query(sql, [
-        exercise.user_id,
-        exercise.exercise_name,
-        exercise.weight,
-        exercise.sets,
-        exercise.repetitions
-    ])
+    let sql = `INSERT INTO exercise_entries
+               (user_id, exercise_name, weight, sets, repetitions)
+               VALUES (?, ?, ?, ?, ?);`
+    return await con.query(sql, [exercise.user_id, exercise.exercise_name, exercise.weight, exercise.sets, exercise.repetitions])
 }
 
-async function getExerciseById(id) {
-    let sql = `
-        SELECT * FROM exercise_entries
-        WHERE exercise_entry_id = ?;
-    `
-
-    let exercises = await con.query(sql, [id])
-
+async function getExerciseById(id, userId) {
+    let sql = "SELECT * FROM exercise_entries WHERE exercise_entry_id = ? AND user_id = ?;"
+    let exercises = await con.query(sql, [id, userId])
     return exercises[0]
 }
 
-module.exports = { createTable, createExercise, getExerciseById }
+async function updateExercise(id, userId, exercise) {
+    let sql = `UPDATE exercise_entries
+               SET exercise_name = ?, weight = ?, sets = ?, repetitions = ?
+               WHERE exercise_entry_id = ? AND user_id = ?;`
+    return await con.query(sql, [exercise.exercise_name, exercise.weight, exercise.sets, exercise.repetitions, id, userId])
+}
+
+async function deleteExercise(id, userId) {
+    let sql = "DELETE FROM exercise_entries WHERE exercise_entry_id = ? AND user_id = ?;"
+    return await con.query(sql, [id, userId])
+}
+
+module.exports = { createTable, createExercise, getExerciseById, updateExercise, deleteExercise }
